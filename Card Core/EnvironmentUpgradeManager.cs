@@ -131,8 +131,9 @@ namespace _project.Scripts.Card_Core
         /// </summary>
         public void RestoreUpgrades(List<string> typeNames)
         {
-            if (typeNames == null || typeNames.Count == 0) return;
+            if (typeNames == null) return;
 
+            // An empty save must also remove upgrades bought after it was made.
             ClearUpgrades();
 
             foreach (var typeName in typeNames)

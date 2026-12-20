@@ -225,6 +225,13 @@ namespace _project.Scripts.GameState
             SuppressQueuedEffects = true;
             CardGameMaster.Instance.StartCoroutine(RestorePlantsAndClearEffects(data.plants, tc));
 
+            // Restore Environment Upgrades
+            var upgradeManager = CardGameMaster.Instance?.environmentUpgradeManager;
+            if (upgradeManager != null && data.environmentUpgrades?.activeUpgradeTypeNames != null)
+            {
+                upgradeManager.RestoreUpgrades(data.environmentUpgrades.activeUpgradeTypeNames);
+            }
+
             // Restore Retained Card
             var retained = Object.FindAnyObjectByType<RetainedCardHolder>();
             if (retained == null) return;
@@ -251,13 +258,6 @@ namespace _project.Scripts.GameState
             {
                 // No retained card in save data, ensure the slot is clear
                 retained.ClearHeldCard();
-            }
-
-            // Restore Environment Upgrades
-            var upgradeManager = CardGameMaster.Instance?.environmentUpgradeManager;
-            if (upgradeManager != null && data.environmentUpgrades?.activeUpgradeTypeNames != null)
-            {
-                upgradeManager.RestoreUpgrades(data.environmentUpgrades.activeUpgradeTypeNames);
             }
         }
 
