@@ -269,13 +269,17 @@ namespace _project.Scripts.PlayModeTest
         }
 
         [Test]
-        public void RestoreUpgrades_HandlesEmptyList()
+        public void RestoreUpgrades_EmptySaveRemovesLaterPurchaseAndBonus()
         {
-            // Act
-            _manager.RestoreUpgrades(new List<string>());
+            var saved = _manager.SerializeUpgrades();
+            Assert.IsTrue(_manager.PurchaseUpgrade(new BeeBox()));
 
-            // Assert
+            _manager.RestoreUpgrades(saved);
+            _manager.InjectBonuses(_scoreManager, 4, 5);
+
             Assert.AreEqual(0, _manager.ActiveUpgrades.Count);
+            Assert.AreEqual(0, _scoreManager.bonuses.Count);
+            Assert.IsTrue(_manager.CanPurchaseUpgrade(new BeeBox()));
         }
 
         [Test]
